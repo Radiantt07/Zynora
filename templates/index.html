@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zynora — Cognitive Assistance Platform</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+<header>
+  <div>
+    <div class="logo">🧠 Zynora!</div>
+    <div class="sub">AI-Powered Cognitive Assistance • SIH26003</div>
+  </div>
+  <nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('games')">Games</button>
+    <button onclick="show('reminders')">Reminders</button>
+    <button onclick="show('progress')">Progress</button>
+    <button onclick="show('caregiver')">Caregiver</button>
+  </nav>
+</header>
+
+<section id="home" class="screen active">
+<div class="hero">
+<div class="card">
+  <span class="badge">Patient Mode</span>
+  <h1>Good Morning, Ravi 👋</h1>
+  <p class="big">Let's keep your mind active today. Choose an activity and take your time.</p>
+  <button class="primary" onclick="show('games')">🧠 Start Activity</button>
+  <button class="secondary" onclick="voiceHelp()">🎤 Voice Help</button>
+  <div id="voiceStatus" class="alert">🔊 Voice assistance ready</div>
+</div>
+<div class="card">
+  <h2>Today's Assistance</h2>
+  <div id="homeReminders"></div>
+</div>
+</div>
+<div class="card">
+<h2>Today's Cognitive Snapshot</h2>
+<div class="stats">
+<div class="stat"><small>Memory</small><br><b id="memoryStat">--</b><br>recent</div>
+<div class="stat"><small>Attention</small><br><b id="attentionStat">--</b><br>recent</div>
+<div class="stat"><small>Sessions</small><br><b id="sessionStat">0</b><br>recorded</div>
+<div class="stat"><small>Recommended</small><br><b id="recommendedLevel">1</b><br>next level</div>
+</div>
+</div>
+<div class="card">
+<h2>🌐 Regional & Accessible Mode</h2>
+<p class="big">Large controls, voice assistance and language options can make the platform easier to use in remote communities.</p>
+<div class="row">
+<select id="language">
+<option>English</option><option>Hindi</option><option>Assamese</option><option>Bengali</option><option>Manipuri</option><option>Mizo</option>
+</select>
+<button class="secondary" onclick="setLanguage()">Apply Language</button>
+</div>
+</div>
+</section>
+
+<section id="games" class="screen">
+<div class="card">
+<h2>🧠 Cognitive Activities</h2>
+<p class="big">The backend adaptive engine recommends a level using recent performance.</p>
+<div id="recommendation" class="alert">Loading recommendation...</div>
+<div class="games">
+<div class="game"><h2>🃏 Memory Match</h2><p>Match objects from memory.</p><span class="badge">Levels 1–10</span><br><button class="primary" onclick="startMemory()">Play</button></div>
+<div class="game"><h2>🎯 Attention</h2><p>Find the different symbol.</p><span class="badge">Levels 1–10</span><br><button class="primary" onclick="startAttention()">Play</button></div>
+<div class="game"><h2>🔷 Pattern Recognition</h2><p>Complete increasingly complex patterns.</p><span class="badge">Levels 1–10</span><br><button class="primary" onclick="startPattern()">Play</button></div>
+<div class="game"><h2>🏠 Daily Routine Recall</h2><p>Remember the correct sequence of activities.</p><span class="badge">Levels 1–10</span><br><button class="primary" onclick="startRoutine()">Play</button></div>
+</div>
+</div>
+</section>
+
+<section id="memory" class="screen"><div class="card">
+<h2>🃏 Memory Match <span id="memoryLevel" class="badge"></span></h2>
+<p id="memoryInstruction">Memorize the cards, then match all pairs.</p>
+<div id="memoryGrid" class="memory-grid"></div>
+<p id="memoryResult"></p><button class="secondary" onclick="show('games')">Exit</button>
+</div></section>
+
+<section id="attention" class="screen"><div class="card">
+<h2>🎯 Attention Test <span id="attentionLevel" class="badge"></span></h2>
+<p id="attentionQuestion" class="big"></p><div id="attentionChoices" class="choice"></div>
+<p id="attentionResult"></p><button class="secondary" onclick="show('games')">Back</button>
+</div></section>
+
+<section id="pattern" class="screen"><div class="card">
+<h2>🔷 Pattern Recognition <span id="patternLevel" class="badge"></span></h2>
+<p id="patternQuestion" class="big"></p><div id="patternChoices" class="choice"></div>
+<p id="patternResult"></p><button class="secondary" onclick="show('games')">Back</button>
+</div></section>
+
+<section id="routine" class="screen"><div class="card">
+<h2>🏠 Daily Routine Recall <span id="routineLevel" class="badge"></span></h2>
+<p id="routineQuestion" class="big"></p><div id="routineChoices" class="choice"></div>
+<p id="routineResult"></p><button class="secondary" onclick="show('games')">Back</button>
+</div></section>
+
+<section id="reminders" class="screen"><div class="card">
+<h2>🔔 Reminders</h2><p class="big">Medicine, hydration, daily activities and appointments.</p>
+<div id="remindersList" class="reminders"></div>
+</div></section>
+
+<section id="progress" class="screen"><div class="card">
+<h2>📈 My Progress</h2>
+<div class="stats">
+<div class="stat"><small>Memory average</small><br><b id="pMemory">--</b></div>
+<div class="stat"><small>Attention average</small><br><b id="pAttention">--</b></div>
+<div class="stat"><small>Total sessions</small><br><b id="pSessions">0</b></div>
+<div class="stat"><small>Next level</small><br><b id="pLevel">1</b></div>
+</div>
+<h3>Recent sessions</h3><table><thead><tr><th>Game</th><th>Level</th><th>Score</th><th>Accuracy</th><th>Date</th></tr></thead><tbody id="sessionTable"></tbody></table>
+<div id="progressInsight" class="alert"></div>
+</div></section>
+
+<section id="caregiver" class="screen"><div class="card">
+<h2>👨‍👩‍👧 Caregiver Dashboard</h2>
+<p class="big">Patient: <b>Ravi Kumar</b></p>
+<div class="stats">
+<div class="stat"><small>Recent sessions</small><br><b id="cSessions">0</b></div>
+<div class="stat"><small>Memory</small><br><b id="cMemory">--</b></div>
+<div class="stat"><small>Attention</small><br><b id="cAttention">--</b></div>
+<div class="stat"><small>Sync</small><br><b>✓</b></div>
+</div>
+<h3>Activity history</h3><table><thead><tr><th>Activity</th><th>Level</th><th>Accuracy</th><th>Score</th></tr></thead><tbody id="careTable"></tbody></table>
+<div id="careInsight" class="alert"></div>
+<button class="primary" onclick="generateReport()">Generate Progress Report</button>
+</div></section>
+
+<footer>MindSaathi prototype • SIH26003 • Not a medical diagnostic tool</footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
