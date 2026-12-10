@@ -1,3 +1,14 @@
+# Zynora
+
+Culturally adaptive cognitive support platform for elderly dementia patients in North East India.
+Built for Smart India Hackathon 2026 (SIH26003) by Team NGC Coders.
+
+🔗 **Live prototype:** https://zynora-1dpz.onrender.com
+(The first load may take around 30 seconds because of free hosting.)
+
+> Zynora is a support tool, not a diagnostic or medical device.
+
+---
 # Zynora SIH26003 — Flask Prototype v3
 
 ## Stack
